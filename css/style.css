@@ -30,10 +30,6 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { animation: none !important; transition: none !important; }
-}
 
 body {
   font-family: var(--font);
@@ -187,10 +183,6 @@ a:hover { text-decoration: underline; }
     border-color: rgba(47, 127, 184, 0.35);
     box-shadow: 0 0 8px rgba(47, 127, 184, 0.12);
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btn.btn-outline { animation: none; }
 }
 
 /* ---------------- hero ---------------- */

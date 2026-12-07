@@ -408,8 +408,3 @@ body.home button:focus-visible {
   body.home #cli .terminal pre { min-height: 0; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .is-flashing .led { animation: none; }
-  .pipeline .wire-signal { stroke-dashoffset: 0; }
-  .pipeline .via { background: var(--accent); border-color: var(--accent); }
-}
