@@ -39,9 +39,10 @@ rail, figure plates) and `js/research.js` (rail scroll-spy, reading progress,
 figure zoom).
 
 The figures in `assets/figures/` are vector exports of the paper's TikZ/pgfplots
-sources, and `assets/manhattan-reasoning-research-vision.pdf` is the built PDF
-the hero links to. Both are generated from the paper's LaTeX repo, not edited
-here — regenerate them there and copy the results across.
+sources, generated from the paper's LaTeX repo, not edited here — regenerate
+them there and copy the results across. The built PDF is not published: its
+text and Figure 5 state how many boards there are. Add it back (and the links
+to it in `research.html`) only once it's rebuilt without the count.
 
 ## Before going live
 
