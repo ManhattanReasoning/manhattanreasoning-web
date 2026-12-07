@@ -123,6 +123,27 @@
             <li data-state="is-free"><b>Free again</b><span>Ready for the next design.</span></li>
           </ol>
         </div>
+
+        <div class="peripherals">
+          <div>
+            <h3>Sensors and peripherals</h3>
+            <p>
+              Need more than the FPGA? Ask for a board with a peripheral wired
+              to it, such as an MPU-6050 accelerometer and gyroscope on I2C.
+              Your design talks to it through the board&rsquo;s user GPIO pins.
+              More peripherals are on the way.
+            </p>
+            <p class="peripheral-links">
+              <a href="https://docs.manhattanreasoning.com/guides/peripherals/">Peripherals guide</a>
+              <a href="https://docs.manhattanreasoning.com/examples/mpu6050/">MPU-6050 example</a>
+            </p>
+          </div>
+          <div class="code-card terminal">
+            <div class="code-head"><span class="fname">terminal</span></div>
+            <pre><span class="term-dim">$</span> mrg peripherals
+<span class="term-dim">$</span> mrg run --peripheral mpu6050 imu_demo.py</pre>
+          </div>
+        </div>
       </div>
     </section>
 

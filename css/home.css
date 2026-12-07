@@ -137,6 +137,23 @@ body.home .hero .btn.ghost { background: rgba(254, 253, 251, 0.85); }
 .life-steps li.current { border-left-color: var(--accent); color: var(--code-ink); }
 .life-steps li.current b { color: #fff; }
 
+.peripherals {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+  max-width: 1100px;
+}
+.peripherals h3 { font-size: 1.2rem; }
+.peripherals p { margin-top: 10px; color: var(--ink-2); }
+.peripheral-links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.peripheral-links a { font-weight: 600; }
+.peripherals .terminal pre { min-height: 0; }
+@media (max-width: 900px) {
+  .peripherals { grid-template-columns: 1fr; gap: 20px; }
+}
+
 /* ---------------- build: a routed wire, one via per stage ---------------- */
 
 .pipeline { margin-top: 40px; position: relative; }
