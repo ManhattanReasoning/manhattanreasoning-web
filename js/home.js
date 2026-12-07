@@ -1,5 +1,5 @@
-/* Home page: the board lifecycle, the build pipeline reveal, the terminal
-   replay, and the sidebar's current-section marker.
+/* Home page: the agent chat replay, the board lifecycle, the build pipeline
+   reveal, the terminal replay, and the sidebar's current-section marker.
 
    This page makes no API calls (the beta form in main.js is the only one).
    Nothing here states or implies how many boards there are. */
@@ -40,6 +40,23 @@
         if (entries[0].isIntersecting) { obs.disconnect(); pipeline.classList.add("lit"); }
       }, { threshold: 0.6 }).observe(pipeline);
     }
+  }
+
+  /* ---- chat: messages appear one by one, once, when the card is in view ---- */
+  const chat = document.querySelector("[data-chat]");
+  if (chat && !reduceMotion && "IntersectionObserver" in window) {
+    const msgs = Array.from(chat.querySelectorAll(".msg"));
+    chat.classList.add("playing");
+    new IntersectionObserver((entries, obs) => {
+      if (!entries[0].isIntersecting) return;
+      obs.disconnect();
+      let t = 0;
+      msgs.forEach((m) => {
+        // tool calls land quickly; the user's replies and the build take longer
+        t += m.classList.contains("tool") ? 700 : m.classList.contains("user") ? 1500 : 1100;
+        setTimeout(() => m.classList.add("shown"), t);
+      });
+    }, { threshold: 0.35 }).observe(chat);
   }
 
   /* ---- terminal: a real mrg session, typed once ---- */

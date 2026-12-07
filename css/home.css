@@ -221,17 +221,65 @@ body.home #cli .terminal pre { min-height: 172px; }
 .commands dt code { font-size: 0.88rem; color: var(--ink); }
 .commands dd { margin-top: 2px; color: var(--ink-2); font-size: 0.93rem; }
 
-/* ---------------- sandbox, research ---------------- */
+/* ---------------- agent: a mock chat with Claude ---------------- */
 
-body.home #sandbox .split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: center;
-  max-width: 1100px;
+.chat-card {
+  margin-top: 36px;
+  max-width: 720px;
+  background: #ffffff;
+  border: 1px solid #eceae2;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(20, 24, 40, 0.04), 0 12px 32px -18px rgba(20, 24, 40, 0.14);
+  overflow: hidden;
 }
-.research-links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px 28px; }
-.research-links a { font-weight: 600; }
+.chat-head {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #f1f0ea;
+  font-size: 0.82rem; font-weight: 600; color: var(--ink-2);
+}
+.chat-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--span6); }
+.chat-log {
+  list-style: none; margin: 0; padding: 18px 16px 20px;
+  display: flex; flex-direction: column; gap: 12px;
+  min-height: 420px;
+}
+.msg { max-width: 88%; font-size: 0.95rem; line-height: 1.5; }
+.msg p { margin: 0; }
+.msg code { font-family: var(--mono); font-size: 0.82rem; }
+.msg.user {
+  align-self: flex-end;
+  background: #f1efe8; color: var(--ink);
+  padding: 9px 14px; border-radius: 14px 14px 4px 14px;
+}
+.msg.agent { align-self: flex-start; color: var(--ink); padding: 2px 2px; }
+.msg.tool {
+  align-self: flex-start;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+  background: var(--code-bg); color: var(--code-ink);
+  border: 1px solid var(--code-line); border-radius: 8px;
+  padding: 7px 12px;
+}
+.msg.tool .tool-ok { color: var(--span2); font-family: var(--mono); font-size: 0.75rem; }
+.msg.tool .tool-out { color: var(--code-dim); font-family: var(--mono); font-size: 0.75rem; }
+.auth-link {
+  margin-top: 8px;
+  display: inline-flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline;
+  padding: 9px 14px;
+  border: 1px solid var(--accent); border-radius: 10px;
+  background: rgba(0, 114, 255, 0.05);
+}
+.auth-url { color: var(--accent-ink); font-weight: 600; text-decoration: underline; }
+.auth-code { color: var(--ink-2); font-size: 0.88rem; }
+.auth-code b { font-family: var(--mono); color: var(--ink); letter-spacing: 0.04em; }
+/* played in order when the card scrolls into view (home.js); without JS or
+   with reduced motion, every message simply shows */
+.chat-card.playing .msg { opacity: 0; transform: translateY(6px); transition: opacity 0.35s ease, transform 0.35s ease; }
+.chat-card.playing .msg.shown { opacity: 1; transform: none; }
+@media (max-width: 640px) {
+  .msg { max-width: 100%; }
+  .chat-log { min-height: 0; }
+}
 
 /* ---------------- beta ---------------- */
 
@@ -340,7 +388,6 @@ body.home button:focus-visible {
 
   .cli-duo { grid-template-columns: 1fr; }
   body.home #cli .terminal pre { min-height: 0; }
-  body.home #sandbox .split { grid-template-columns: 1fr; gap: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
