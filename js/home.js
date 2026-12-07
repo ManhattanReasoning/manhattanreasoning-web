@@ -6,7 +6,8 @@
 (function () {
   "use strict";
 
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Animations always play, whatever the device's reduce-motion setting.
+  const reduceMotion = false;
 
   /* ---- one board, stepping through its lifecycle while in view ---- */
   const life = document.querySelector("[data-lifecycle]");

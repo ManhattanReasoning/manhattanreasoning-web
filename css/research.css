@@ -357,6 +357,3 @@
   .refs li { grid-template-columns: 2.2em minmax(0, 1fr); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rail a, .zoom-hint { transition: none; }
-}

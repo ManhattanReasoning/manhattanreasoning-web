@@ -11,8 +11,9 @@
   const canvases = Array.from(document.querySelectorAll("[data-routing-field]"));
   if (!canvases.length) return;
 
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    new URLSearchParams(location.search).has("nofx");
+  // Animations always run, whatever the device's reduce-motion setting; only
+  // the ?nofx screenshot mode gets a static snapshot.
+  const reduce = new URLSearchParams(location.search).has("nofx");
 
   fetch("data/routing.json")
     .then((r) => r.json())
