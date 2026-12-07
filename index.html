@@ -92,8 +92,12 @@
             <li class="msg tool"><code><span class="term-dim">$</span> mrg run popcount_test.py</code><span class="tool-out">building bitstream&hellip; flashing the board&hellip; ready</span></li>
             <li class="msg agent"><p>It&rsquo;s running on a real ECP5. All 1,000
               random inputs match the Python reference, for example
-              <code>popcount(0xDEADBEEF) = 24</code>, and it meets timing at
-              50&nbsp;MHz.</p></li>
+              <code>popcount(0xDEADBEEF) = 24</code>. Let me see how far the
+              clock will go.</p></li>
+            <li class="msg tool"><code><span class="term-dim">$</span> python clock_sweep.py</code><span class="tool-out">50 MHz 1000/1000 &middot; 60 MHz 1000/1000 &middot; <span class="tool-bad">66.7 MHz 961/1000</span></span></li>
+            <li class="msg agent"><p>Overclocked to 66.7&nbsp;MHz, the real
+              board starts getting it wrong: 39 of 1,000 results are off. Up to
+              60&nbsp;MHz it stays clean, so I&rsquo;d run it at 60.</p></li>
           </ol>
         </div>
       </div>

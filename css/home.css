@@ -279,6 +279,7 @@ body.home #cli .terminal pre { min-height: 172px; }
 }
 .msg.tool .tool-ok { color: var(--span2); font-family: var(--mono); font-size: 0.75rem; }
 .msg.tool .tool-out { color: var(--code-dim); font-family: var(--mono); font-size: 0.75rem; }
+.msg.tool .tool-bad { color: var(--span6); }
 .auth-link {
   margin-top: 8px;
   display: inline-flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline;
