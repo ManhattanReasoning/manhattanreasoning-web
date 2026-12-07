@@ -20,7 +20,7 @@ Left: Logo.png(assets/Manhattan_Reasoning_Logo_2.png) -- Right: Cloud, Sandbox, 
 ## Landing Page
 
 On the left side of the landing page, in a big helvetica font, we will have:
-"Intelligence doesn’t stop at software."
+"FPGAs in the cloud for your agents."
 
 Below this title, I want this short bio in a smaller font:
 We're a small team of computer scientists bringing hardware reasoning to everyone. Our platform provides cloud silicon, open-source toolchains, and training environments where AI learns to design computer chips that are both correct and optimal.
