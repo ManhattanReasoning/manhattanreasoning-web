@@ -1,10 +1,10 @@
 /* nav collapse, section reveals, copy buttons, beta form */
 (function () {
+  // the home page always opens at the top (unless the link names a section),
+  // without writing anything into the address bar
   const isHomeRoute = /(^\/$|\/index\.html$)/.test(window.location.pathname);
-  const hasExplicitHash = window.location.hash.length > 0;
-  if (isHomeRoute && !hasExplicitHash) {
-    const { pathname, search } = window.location;
-    window.history.replaceState(null, "", `${pathname}${search}#top`);
+  if (isHomeRoute && !window.location.hash) {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
   }
 
