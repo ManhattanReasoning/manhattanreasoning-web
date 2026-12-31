@@ -304,8 +304,6 @@ body.home #cli .terminal pre { min-height: 172px; }
 body.home .beta-wrap { max-width: 760px; text-align: left; margin: 0; }
 body.home .beta-wrap h2,
 body.home .beta-wrap .lede { margin-left: 0; margin-right: 0; }
-body.home .beta-install { margin: 28px 0 0; }
-body.home .beta-form-card { margin: 28px 0 0; }
 .req { font-weight: 600; color: var(--accent-ink); }
 .opt { font-weight: 400; }
 

@@ -1,0 +1,76 @@
+.pricing .nav-links [aria-current] { color: var(--accent-ink); font-weight: 700; }
+.pricing main { padding: 0 var(--gutter) 86px; max-width: 1160px; }
+.pricing-intro { position: relative; isolation: isolate; padding: 62px 0 46px; }
+.pricing-intro canvas {
+  position: absolute; right: calc(-1 * var(--gutter)); top: 0; width: 55%; height: 100%;
+  z-index: -1; mask-image: radial-gradient(ellipse 70% 67% at 80% 40%, black 28%, transparent 100%);
+}
+.pricing h1 { font-size: clamp(38px,4.5vw,68px); line-height: 1.08; letter-spacing: -.05em; }
+.pricing main p { color: var(--ink-2); }
+.pricing-intro p { margin-top: 16px; font-size: 18px; }
+.pricing section { scroll-margin-top: 80px; }
+.pricing section + section { margin-top: 64px; }
+.pricing table { width: 100%; table-layout: fixed; border-spacing: 0; text-align: left; }
+.pricing :is(th,td) { width: 32%; padding: 12px 22px; font-weight: 500; }
+.pricing tr > :first-child { width: 36%; padding-left: 0; color: var(--ink-2); }
+.pricing tr > :last-child { background: #edf5ff; }
+.pricing thead th { font-size: 21px; font-weight: 650; padding-block: 18px 24px; }
+.pricing thead th:last-child { color: var(--accent-ink); border-radius: 14px 14px 0 0; }
+.pricing tbody tr:last-child td:last-child { border-radius: 0 0 14px 14px; }
+.pricing thead span { display: block; color: var(--ink-2); font-weight: 400; font-size: 15px; margin: 4px 0 16px; }
+.pricing thead b, .pricing output { font-size: 44px; color: var(--ink); letter-spacing: -.05em; line-height: 1.2; font-weight: 650; }
+.pricing thead .btn { width: 100%; text-align: center; background-color: var(--accent-ink); }
+.pricing thead .ghost { background: transparent; border-color: #bdc4ce; }
+.pricing thead .btn:hover { background: var(--ink); color: white; }
+.pricing thead td { vertical-align: bottom; padding-bottom: 22px; font-size: 21px; font-weight: 600; }
+.pricing tbody :is(th,td), .pricing details { border-top: 1px solid var(--line); }
+.pricing .fine { margin-top: 16px; font-size: 14px; }
+.pricing h2 { font-size: 34px; letter-spacing: -.035em; line-height: 1.2; margin-bottom: 10px; }
+.estimate { display: grid; grid-template-columns: 68% 32%; margin-top: 26px; }
+.estimate span { color: var(--ink-2); font-size: 15px; }
+.estimate strong { display: block; font-size: 18px; color: var(--ink); margin-bottom: 5px; }
+.estimate aside { background: var(--code-bg); padding: 26px 22px; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.pricing aside p { color: var(--code-ink); }
+.pricing aside output { display: inline-block; color: white; margin-top: 12px; }
+.estimate .btn { background: white; color: var(--ink); text-align: center; }
+.estimate .btn:hover { background: #d4e7ff; }
+.pricing details { padding: 18px 0; }
+.pricing summary { font-weight: 600; cursor: pointer; }
+.pricing details p { margin-top: 10px; max-width: 70ch; }
+.pricing h2 + details { margin-top: 24px; }
+@media(max-width:960px) {
+  .pricing-intro { padding-top: 104px; }
+}
+@media(max-width:720px) {
+  .pricing :is(th,td) { padding: 12px 6px; font-size: 14px; }
+  .pricing thead :is(th,td) { font-size: 16px; }
+  .pricing thead b { display: block; font-size: 34px; }
+  .pricing thead span { font-size: 13px; }
+  .pricing thead .btn { font-size: 13px; padding: 9px 1px; }
+  .pricing-intro p { font-size: 16px; }
+  .pricing-intro canvas { opacity: .22; }
+  .estimate { grid-template-columns: 1fr; }
+  .pricing section + section { margin-top: 42px; }
+}
+@media(max-width:389px) {
+  .pricing thead .btn { font-size: 12px; }
+  .pricing thead th { vertical-align: top; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .pricing-intro canvas { display: none; }
+}
+.extra { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 22px 24px 22px 0; border-top: 1px solid var(--line); }
+.stepper { display: flex; align-items: center; justify-content: space-between; border: 1px solid #bdc4ce; border-radius: 24px; margin-top: 10px; }
+.stepper button { background: transparent; border: none; color: var(--accent-ink); cursor: pointer; font-size: 22px; width: 40px; height: 40px; border-radius: 50%; }
+.stepper button:disabled { color: var(--ink-3); cursor: default; }
+.stepper button:enabled:hover { background: #edf5ff; }
+.pricing .stepper output { color: var(--ink); margin: 0; font-size: 17px; letter-spacing: normal; }
+.pricing #capacity { font-size: 14px; color: #adc4de; margin-top: 6px; }
+@media(max-width:720px) {
+  .extra { padding-right: 0; gap: 10px; }
+  .extra b { font-size: 14px; }
+}
+
+.estimate-actions { display: grid; gap: 10px; }
+.estimate-actions [hidden] { display: none; }
+.estimate-actions #membership:not([hidden]) + #inquiry { background: transparent; color: white; text-decoration: underline; }

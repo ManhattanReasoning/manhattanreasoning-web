@@ -103,7 +103,7 @@ a:hover { text-decoration: underline; }
 .nav.scrolled .nav-links a { text-shadow: none; }
 .nav-links a:hover { color: var(--accent-ink); text-decoration: none; }
 /* account actions sit apart from the page links: a hairline divider before
-   "Sign in", then the beta call to action as the one filled button */
+   "Sign in", then the signup link as the one filled button */
 .nav-links .nav-signin {
   margin-left: 4px;
   padding-left: 28px;
@@ -423,40 +423,6 @@ a:hover { text-decoration: underline; }
 .beta-wrap { max-width: 720px; margin: 0 auto; text-align: center; }
 .beta-wrap h2 { margin-left: auto; margin-right: auto; }
 .beta-wrap .lede { margin-left: auto; margin-right: auto; }
-.beta-install { margin: 36px auto 0; text-align: left; }
-
-.beta-form-card {
-  margin: 48px auto 0; text-align: left;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 30px;
-}
-.beta-form-card h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
-.beta-form-card p { color: var(--ink-2); font-size: 0.93rem; margin-top: 6px; }
-.form-grid { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.form-grid .full { grid-column: 1 / -1; }
-.field label {
-  display: block; font-size: 0.8rem; font-weight: 600;
-  color: var(--ink-2); margin-bottom: 6px;
-}
-.field input, .field textarea {
-  width: 100%; font-family: var(--font); font-size: 0.95rem;
-  color: var(--ink);
-  background: var(--bg);
-  border: 1px solid var(--line); border-radius: 8px;
-  padding: 10px 12px;
-}
-.field textarea { min-height: 96px; resize: vertical; }
-.field input:focus, .field textarea:focus {
-  outline: none; border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(0, 114, 255, 0.12);
-}
-.form-foot { margin-top: 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.form-note { font-size: 0.82rem; color: var(--ink-3); }
-.form-status { font-size: 0.88rem; font-weight: 600; }
-.form-status.ok { color: #1a7f4e; }
-.form-status.err { color: #c0392b; }
 
 /* ---------------- footer ---------------- */
 
@@ -512,11 +478,8 @@ a:hover { text-decoration: underline; }
   .hero-caption { display: none; }
   .duo { grid-template-columns: 1fr; }
   #cloud .container, #sandbox .container { grid-template-columns: 1fr; gap: 28px; }
-  .form-grid { grid-template-columns: 1fr; }
   .code-head { padding: 8px 10px 8px 12px; }
   .code-card pre { padding: 14px 14px; font-size: 0.75rem; line-height: 1.5; }
-  .beta-form-card { padding: 20px; }
-  .form-foot { gap: 12px; }
   .nav-toggle { display: inline-flex; }
   .nav-links {
     display: flex;

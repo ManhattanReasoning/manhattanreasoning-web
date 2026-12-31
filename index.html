@@ -39,6 +39,7 @@
       <nav class="nav-links" id="site-nav" aria-label="Site">
         <div class="nav-group">
           <a href="https://docs.manhattanreasoning.com">Docs</a>
+          <a href="pricing.html">Pricing</a>
           <a href="research.html">Research</a>
           <a href="mailto:hello@manhattanreasoning.com">Contact</a>
         </div>
@@ -51,7 +52,7 @@
         </div>
         <div class="nav-group nav-account">
           <a class="nav-signin" href="https://app.manhattanreasoning.com">Sign in</a>
-          <a class="btn nav-cta" href="#beta">Beta access</a>
+          <a class="btn nav-cta" href="https://api.manhattanreasoning.com/auth/github/login?return_to=%2F%23%2F">Start free</a>
         </div>
       </nav>
     </div>
@@ -72,7 +73,7 @@
             Drive it from Python or the <code>mrg</code> command line.
           </p>
           <div class="hero-ctas">
-            <a class="btn" href="#beta">Request beta access</a>
+            <a class="btn" href="https://api.manhattanreasoning.com/auth/github/login?return_to=%2F%23%2F">Start free with GitHub</a>
             <a class="btn ghost" href="https://docs.manhattanreasoning.com">Read the docs</a>
           </div>
         </div>
@@ -275,52 +276,17 @@ app = mrg.cloud.App(
       </div>
     </section>
 
-    <!-- ================= beta ================= -->
-    <section class="section" id="beta" aria-labelledby="beta-h">
+    <!-- Keep the old fragment working for existing links. -->
+    <section class="section" id="beta" aria-labelledby="start-h">
       <canvas class="beta-routing-canvas" data-routing-field aria-hidden="true"></canvas>
       <div class="container beta-wrap">
-        <h2 id="beta-h">Request beta access</h2>
-        <p class="lede">We are opening the boards to a small group first. Install the SDK, then tell us what you want to run.</p>
-
-        <div class="code-card beta-install">
-          <div class="code-head"><span class="fname">install</span><button class="copy-btn" type="button">Copy</button></div>
-          <pre><code><span class="term-dim">$</span> pip install manhattan-reasoning-gym</code></pre>
-        </div>
-
-        <div class="beta-form-card">
-          <h3>Tell us about your project</h3>
-          <p>Your GitHub username is how we give you access to the boards.</p>
-          <form id="beta-form" action="https://api.manhattanreasoning.com/api/beta/apply" method="POST">
-            <div class="form-grid">
-              <div class="field">
-                <label for="f-name">Full name</label>
-                <input id="f-name" name="full_name" type="text" autocomplete="name" />
-              </div>
-              <div class="field">
-                <label for="f-github">GitHub username <span class="req" aria-hidden="true">*</span></label>
-                <input id="f-github" name="github_username" type="text" required placeholder="@username" autocomplete="username" />
-              </div>
-              <div class="field">
-                <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
-                <input id="f-email" name="email" type="email" required autocomplete="email" />
-              </div>
-              <div class="field">
-                <label for="f-aff">Affiliation <span class="opt">(optional)</span></label>
-                <input id="f-aff" name="affiliation" type="text" placeholder="university, company, independent…" />
-              </div>
-              <div class="field full">
-                <label for="f-build">What will you build?</label>
-                <textarea id="f-build" name="intended_use"
-                  placeholder="an accelerator, a systolic array, an RL agent that closes timing, a course lab…"></textarea>
-              </div>
-            </div>
-            <div class="form-foot">
-              <button class="btn" type="submit">Request access</button>
-              <span class="form-status" role="status"></span>
-              <span class="form-note">or email
-                <a href="mailto:hello@manhattanreasoning.com">hello@manhattanreasoning.com</a></span>
-            </div>
-          </form>
+        <h2 id="start-h">Run your first design in the browser.</h2>
+        <p class="lede">Sign in with GitHub and run a memory check on a real FPGA.
+          Each month includes 15 minutes of board time and 60 minutes of cloud builds.
+          No credit card or software installation required.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="https://api.manhattanreasoning.com/auth/github/login?return_to=%2F%23%2F">Start free with GitHub</a>
+          <a class="btn ghost" href="https://docs.manhattanreasoning.com/guides/quickstart/">Use the SDK</a>
         </div>
       </div>
     </section>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloud FPGA pricing — Manhattan Reasoning</title>
+  <meta name="description" content="Compare Free and Standard FPGA access, cloud builds and dedicated board pricing." />
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/pricing.css" />
+</head>
+<body class="home pricing">
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="Manhattan Reasoning">
+        <span class="logo" aria-hidden="true">
+          <span class="logo-l1">Manhattan <span class="op">&rarr;</span> Reasoning,</span>
+          <span class="logo-l2">Manhattan <span class="op">&#8866;</span> Reasoning</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="site-nav" aria-label="Site">
+        <div class="nav-group">
+          <a href="https://docs.manhattanreasoning.com">Docs</a>
+          <a href="pricing.html" aria-current="page">Pricing</a>
+          <a href="research.html">Research</a>
+          <a href="mailto:hello@manhattanreasoning.com">Contact</a>
+        </div>
+        <div class="nav-group nav-page">
+          <p class="nav-heading" id="nav-page-heading">On this page</p>
+          <a href="#plans">Plans</a>
+          <a href="#addons">Board add-ons</a>
+          <a href="#questions">Questions</a>
+        </div>
+        <div class="nav-group nav-account">
+          <a class="nav-signin" href="https://app.manhattanreasoning.com">Sign in</a>
+          <a class="btn nav-cta" href="https://api.manhattanreasoning.com/auth/github/login?return_to=%2F%23%2F">Start free</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="pricing-intro">
+      <canvas data-routing-field aria-hidden="true"></canvas>
+      <h1>Cloud FPGA pricing</h1>
+      <p>Run your first design on a real FPGA for free.<br>Sign in with GitHub. No credit card required.</p>
+    </div>
+
+    <section id="plans" aria-label="Compare monthly plans">
+      <table>
+        <thead>
+          <tr>
+            <td>Monthly plans</td>
+            <th scope="col">Free<span><b>$0</b> / month</span>
+              <a class="btn ghost" href="https://api.manhattanreasoning.com/auth/github/login?return_to=%2F%23%2F">Start free</a></th>
+            <th scope="col">Standard<span><b>$25</b> / month</span>
+              <a class="btn" href="https://app.manhattanreasoning.com/#/membership">Review Standard</a></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Board time per month</th><td>15 minutes</td><td>10 hours</td></tr>
+          <tr><th scope="row">Cloud builds per month</th><td>60 minutes</td><td>1,000 minutes</td></tr>
+          <tr><th scope="row">Max session length</th><td>15 minutes</td><td>2 hours</td></tr>
+          <tr><th scope="row">Shared boards at once</th><td>1</td><td>1</td></tr>
+          <tr><th scope="row">Local builds</th><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Live share links</th><td>Included</td><td>Included</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Prices are in USD before applicable taxes. Allowances reset on the first of each month (UTC). Local builds use only board time.</p>
+    </section>
+
+    <section id="addons">
+      <h2>Board add-ons</h2>
+      <p>Choose extra capacity for Standard to see your monthly total.</p>
+      <div class="estimate">
+        <div>
+          <div class="extra">
+            <span><strong>Extra shared boards</strong>Each adds one concurrent session. The first removes the monthly shared board cap. Sessions still last up to two hours.</span>
+            <div>
+              <b>+$25 each / mo</b>
+              <div class="stepper" role="group" aria-label="Extra shared boards">
+                <button type="button" id="less" aria-label="Remove a shared board" disabled>−</button>
+                <output id="shared" aria-label="Extra shared boards">0</output>
+                <button type="button" id="more" aria-label="Add a shared board">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="extra">
+            <span><strong>Dedicated boards</strong>Reserve FPGAs exclusively for your designs, with no time limits. Your shared board allowance stays separate.</span>
+            <div>
+              <b>+$75 each / mo</b>
+              <div class="stepper" role="group" aria-label="Dedicated boards">
+                <button type="button" id="dedicated-less" aria-label="Remove a dedicated board" disabled>−</button>
+                <output id="dedicated" aria-label="Dedicated boards">0</output>
+                <button type="button" id="dedicated-more" aria-label="Add a dedicated board">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside aria-label="Monthly estimate">
+          <div aria-live="polite">
+            <p id="configuration">Standard</p>
+            <p id="capacity"></p>
+            <p><output id="total" for="less more dedicated-less dedicated-more">$25</output> / month</p>
+          </div>
+          <div class="estimate-actions">
+            <p id="split" hidden></p>
+            <a class="btn" id="membership" href="https://app.manhattanreasoning.com/#/membership">Review Standard</a>
+            <a class="btn" id="inquiry" hidden>Contact us for dedicated boards</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section id="questions">
+      <h2>Questions</h2>
+      <details><summary>When does board time start?</summary>
+        <p>Time starts when your FPGA is ready, including time you spend connected but idle. Release the board when you finish to save the rest of your allowance.</p></details>
+      <details><summary>Can someone try my design without an account?</summary>
+        <p>Yes. Share a link so visitors can watch or interact with your running design. The link expires when you end the session or stop sharing.</p></details>
+      <details><summary>What if I need more cloud build time?</summary>
+        <p>You can compile locally and upload a bitstream, or <a href="mailto:hello@manhattanreasoning.com?subject=Cloud%20build%20credits">contact us</a> about prepaid credits at $25 per 1,000 additional minutes.</p></details>
+      <details><summary>How do I reserve a dedicated board?</summary>
+        <p>Choose how many dedicated boards you need above and contact us to check availability. Standard plus one dedicated board costs $100 per month. Lifetime members pay only the $75 add-on.</p></details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/favicon.svg" alt="Manhattan Reasoning turnstile mark" />
+        <span>© 2026 Manhattan Reasoning</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/ManhattanReasoning">GitHub</a>
+        <a href="https://docs.manhattanreasoning.com">Docs</a>
+        <a href="mailto:hello@manhattanreasoning.com">hello@manhattanreasoning.com</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/routing-viz.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/pricing.js"></script>
+</body>
+</html>

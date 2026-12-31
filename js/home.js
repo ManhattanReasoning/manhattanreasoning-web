@@ -1,7 +1,7 @@
 /* Home page: the agent chat replay, the board lifecycle, the build pipeline
    reveal, the terminal replay, and the sidebar's current-section marker.
 
-   This page makes no API calls (the beta form in main.js is the only one).
+   This page makes no API calls.
    Nothing here states or implies how many boards there are. */
 (function () {
   "use strict";
